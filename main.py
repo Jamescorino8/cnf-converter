@@ -1,5 +1,6 @@
 from cnf.epsilon import remove_epsilon
 from cnf.start import add_new_start
+from cnf.terminals import replace_terminals
 from cnf.unit import remove_unit
 from grammars import class_example
 
@@ -20,6 +21,11 @@ def main():
     G.print_grammar("Step 3: Remove unit productions")
     nontrivial = sorted(f"({A}, {B})" for A, B in unit_pairs if A != B)
     print(f"Unit pairs used: {', '.join(nontrivial) if nontrivial else 'none'}")
+
+    G, term_var = replace_terminals(G)
+    G.print_grammar("Step 4: Replace terminals in long productions")
+    new_vars = ", ".join(f"{v} → {t}" for t, v in sorted(term_var.items()))
+    print(f"New terminal variables: {new_vars if new_vars else 'none'}")
 
 
 if __name__ == "__main__":
