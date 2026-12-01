@@ -1,0 +1,77 @@
+
+=== Step 1: Original grammar ===
+V = {S, Y}
+Σ = {a, b}
+S = S
+R:
+  S → Y a | a S b | b Y
+  Y → ε | a Y | b Y
+
+=== Pre-step: Add new start variable ===
+V = {S, S0, Y}
+Σ = {a, b}
+S = S0
+R:
+  S0 → S
+  S → Y a | a S b | b Y
+  Y → ε | a Y | b Y
+
+=== Step 2: Remove ε-productions ===
+V = {S, S0, Y}
+Σ = {a, b}
+S = S0
+R:
+  S0 → S
+  S → Y a | a | a S b | b | b Y
+  Y → a | a Y | b | b Y
+Nullable variables: {Y}
+ε in language: False
+
+=== Step 3: Remove unit productions ===
+V = {S, S0, Y}
+Σ = {a, b}
+S = S0
+R:
+  S0 → Y a | a | a S b | b | b Y
+  S → Y a | a | a S b | b | b Y
+  Y → a | a Y | b | b Y
+Unit pairs used: (S0, S)
+
+=== Step 4: Replace terminals in long productions ===
+V = {S, S0, T_a, T_b, Y}
+Σ = {a, b}
+S = S0
+R:
+  S0 → T_a S T_b | T_b Y | Y T_a | a | b
+  S → T_a S T_b | T_b Y | Y T_a | a | b
+  T_a → a
+  T_b → b
+  Y → T_a Y | T_b Y | a | b
+New terminal variables: T_a → a, T_b → b
+
+=== Step 5: Break long productions into two variables ===
+V = {C1, S, S0, T_a, T_b, Y}
+Σ = {a, b}
+S = S0
+R:
+  S0 → T_a C1 | T_b Y | Y T_a | a | b
+  C1 → S T_b
+  S → T_a C1 | T_b Y | Y T_a | a | b
+  T_a → a
+  T_b → b
+  Y → T_a Y | T_b Y | a | b
+New chain variables: C1 → S T_b
+
+=== Step 6: Final grammar in Chomsky Normal Form ===
+V = {C1, S, S0, T_a, T_b, Y}
+Σ = {a, b}
+S = S0
+R:
+  S0 → T_a C1 | T_b Y | Y T_a | a | b
+  C1 → S T_b
+  S → T_a C1 | T_b Y | Y T_a | a | b
+  T_a → a
+  T_b → b
+  Y → T_a Y | T_b Y | a | b
+
+Grammar is in CNF ✓
