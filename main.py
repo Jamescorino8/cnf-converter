@@ -3,6 +3,7 @@ from cnf.epsilon import remove_epsilon
 from cnf.start import add_new_start
 from cnf.terminals import replace_terminals
 from cnf.unit import remove_unit
+from cnf.validate import is_cnf
 from grammars import class_example
 
 
@@ -32,6 +33,15 @@ def main():
     G.print_grammar("Step 5: Break long productions into two variables")
     chains = ", ".join(f"{v} → {' '.join(t)}" for t, v in sorted(tail_var.items(), key=lambda x: x[1]))
     print(f"New chain variables: {chains if chains else 'none'}")
+
+    G.print_grammar("Step 6: Final grammar in Chomsky Normal Form")
+    errors = is_cnf(G, eps_in_lang)
+    if errors:
+        print("\nNOT in CNF:")
+        for e in errors:
+            print("  " + e)
+    else:
+        print("\nGrammar is in CNF ✓")
 
 
 if __name__ == "__main__":
