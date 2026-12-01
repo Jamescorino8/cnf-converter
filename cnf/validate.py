@@ -1,17 +1,11 @@
-"""Step 6: check that a grammar is in Chomsky Normal Form."""
+"""Check a grammar is in CNF."""
 from __future__ import annotations
 
 from cnf.grammar import Grammar
 
 
 def is_cnf(G: Grammar, eps_in_lang: bool) -> list[str]:
-    """Return a list of rules that break CNF (empty list means G is in CNF).
-
-    Allowed forms:
-      A -> B C   (B, C variables, neither is the start variable)
-      A -> a     (a terminal)
-      S -> ε     (start variable only, and only if ε is in the language)
-    """
+    """Return rules that break CNF (empty list = valid)."""
     errors = []
     for A, rules in G.R.items():
         for rhs in rules:

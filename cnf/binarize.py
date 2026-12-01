@@ -1,15 +1,11 @@
-"""Step 5: break rules with 3+ symbols into chains of two-variable rules."""
+"""Break long rules into binary rules."""
 from __future__ import annotations
 
 from cnf.grammar import Grammar
 
 
 def binarize(G: Grammar) -> tuple[Grammar, dict[tuple[str, ...], str]]:
-    """Split A -> X1 X2 ... Xk (k >= 3) into A -> X1 C1, C1 -> X2 C2, ..., C(k-2) -> X(k-1) Xk.
-
-    Identical tails share one new variable, so the grammar stays small.
-    Returns (new grammar, mapping tail -> new variable).
-    """
+    """Split rules of length ≥ 3 into chains of two-variable rules. Returns (grammar, mapping)."""
     G = G.copy()
     tail_var = {}
     counter = 1
@@ -25,7 +21,6 @@ def binarize(G: Grammar) -> tuple[Grammar, dict[tuple[str, ...], str]]:
         return name
 
     def get_var(tail: tuple[str, ...]) -> str:
-        """Return the variable that derives `tail`, creating it (and its chain) if needed."""
         if tail in tail_var:
             return tail_var[tail]
         C = fresh_name()

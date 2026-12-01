@@ -1,8 +1,12 @@
+"""Grammar G = (V, Σ, R, S)."""
 from __future__ import annotations
+
 import copy
 
 
 class Grammar:
+    """CFG with V, Sigma, R (variable -> set of tuples, () = ε) and start S."""
+
     def __init__(self, variables, terminals, rules, start):
         self.V = variables
         self.Sigma = terminals
@@ -16,14 +20,17 @@ class Grammar:
         return sym in self.Sigma
 
     def copy(self) -> Grammar:
+        """Return a deep copy."""
         return copy.deepcopy(self)
 
     def format_rhs(self, rhs) -> str:
+        """Format a right-hand side; () prints as ε."""
         if rhs == ():
             return "ε"
         return " ".join(rhs)
 
     def print_grammar(self, title) -> None:
+        """Print V, Σ, S and R under a title."""
         print()
         print(f"=== {title} ===")
         print(f"V = {{{', '.join(sorted(self.V))}}}")

@@ -1,3 +1,4 @@
+"""Convert a CFG to CNF, printing each step."""
 from cnf.binarize import binarize
 from cnf.epsilon import remove_epsilon
 from cnf.start import add_new_start

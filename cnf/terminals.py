@@ -1,9 +1,11 @@
+"""Replace terminals in long rules."""
 from __future__ import annotations
 
 from cnf.grammar import Grammar
 
 
 def replace_terminals(G: Grammar) -> tuple[Grammar, dict[str, str]]:
+    """Replace terminals in rules of length ≥ 2 with T_a → a. Returns (grammar, mapping)."""
     G = G.copy()
     term_var = {}
 

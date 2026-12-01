@@ -1,3 +1,4 @@
+"""Remove unit productions."""
 from __future__ import annotations
 
 from cnf.grammar import Grammar
@@ -8,6 +9,7 @@ def is_unit(G: Grammar, rhs: tuple[str, ...]) -> bool:
 
 
 def find_unit_pairs(G: Grammar) -> set[tuple[str, str]]:
+    """Return pairs (A, B) where A derives B by unit rules."""
     pairs = {(A, A) for A in G.V}
     changed = True
     while changed:
@@ -21,6 +23,7 @@ def find_unit_pairs(G: Grammar) -> set[tuple[str, str]]:
 
 
 def remove_unit(G: Grammar) -> tuple[Grammar, set[tuple[str, str]]]:
+    """Remove unit rules. Returns (grammar, unit pairs)."""
     G = G.copy()
     pairs = find_unit_pairs(G)
 

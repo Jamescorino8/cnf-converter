@@ -1,3 +1,4 @@
+"""Remove ε-productions."""
 from __future__ import annotations
 
 from itertools import product
@@ -6,6 +7,7 @@ from cnf.grammar import Grammar
 
 
 def find_nullable(G: Grammar) -> set[str]:
+    """Return variables that derive ε."""
     nullable = set()
     changed = True
     while changed:
@@ -23,6 +25,7 @@ def find_nullable(G: Grammar) -> set[str]:
 
 
 def remove_epsilon(G: Grammar) -> tuple[Grammar, set[str], bool]:
+    """Remove ε-rules. Returns (grammar, nullable, ε in language)."""
     G = G.copy()
     nullable = find_nullable(G)
     eps_in_lang = G.S in nullable
