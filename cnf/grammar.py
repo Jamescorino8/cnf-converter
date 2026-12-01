@@ -3,10 +3,10 @@ import copy
 
 class Grammar:
     def __init__(self, variables, terminals, rules, start):
-        self.V = set[str]
-        self.Sigma = set[str]
-        self.R = dict[str, set[tuple[str, ...]]]
-        self.S = str
+        self.V = variables
+        self.Sigma = terminals
+        self.R = rules
+        self.S = start
 
     def is_variable(self, sym) -> bool:
         return sym in self.V
@@ -16,3 +16,23 @@ class Grammar:
 
     def copy(self) -> Grammar:
         return copy.deepcopy(self)
+
+    def format_rhs(self, rhs) -> str:
+        if rhs == ():
+            return "ε"
+        return " ".join(rhs)
+
+    def print_grammar(self, title) -> None:
+        print()
+        print(f"=== {title} ===")
+        print(f"V = {{{', '.join(sorted(self.V))}}}")
+        print(f"Σ = {{{', '.join(sorted(self.Sigma))}}}")
+        print(f"S = {self.S}")
+        print("R:")
+
+        order = [self.S] + sorted(A for A in self.R if A != self.S)
+        for A in order:
+            if not self.R.get(A):
+                continue
+            alts = " | ".join(self.format_rhs(rhs) for rhs in sorted(self.R[A]))
+            print(f"  {A} → {alts}")
