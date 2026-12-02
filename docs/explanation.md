@@ -1,6 +1,6 @@
 # CFG to Chomsky Normal Form Converter
 
-**ICSI 409 Individual | James Corino**
+**ICSI 409 Mini-Project | James Corino**
 
 ## Overview
 
@@ -42,4 +42,4 @@ with two symbols. Identical tails share one variable, so S0 → T_a S T_b and S 
 
 After the last step, `is_cnf` checks every rule against the three allowed forms: A → BC (two variables, neither the
 start), A → a (one terminal), and S → ε (start variable only, when ε is in the language). It lists any rule that breaks
-these forms. The final grammar passes, and it also matches the solution worked by hand in class.
+these forms. The final grammar passes.

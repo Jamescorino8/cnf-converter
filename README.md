@@ -2,7 +2,7 @@
 
 Converts a hard-coded context-free grammar to Chomsky Normal Form, printing the grammar after each step.
 
-ICSI 409 – Individual Mini-Project, Option 1.
+ICSI 409 Mini-Project | James Corino
 
 ## Run
 
@@ -30,13 +30,13 @@ A grammar is G = (V, Σ, R, S), defined in `grammars.py`:
 
 ```python
 Grammar(
-    {"S", "Y"},                                              # V
-    {"a", "b"},                                              # Σ
-    {                                                        # R
-        "S": {("a", "S", "b"), ("b", "Y"), ("Y", "a")},
-        "Y": {("b", "Y"), ("a", "Y"), ()},                   # () = ε
-    },
-    "S",                                                     # S
+  {"S", "Y"},  # V
+  {"a", "b"},  # Σ
+  {  # R
+    "S": {("a", "S", "b"), ("b", "Y"), ("Y", "a")},
+    "Y": {("b", "Y"), ("a", "Y"), ()},  # () = ε
+  },
+  "S",  # S
 )
 ```
 
