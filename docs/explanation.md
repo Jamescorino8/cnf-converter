@@ -4,42 +4,33 @@
 
 ## Overview
 
-This program converts a context-free grammar into an equivalent grammar in Chomsky Normal Form (CNF) and prints the
-grammar after every transformation. No grammar was assigned in the handout, so the program uses the in-class grammar:
+This program converts a context-free grammar into an equivalent grammar in Chomsky Normal Form and prints the grammar after every step. No grammar was assigned, so the program uses the grammar from class:
 
 S → aSb | bY | Ya  
 Y → bY | aY | ε
 
 ## Representation
 
-A grammar is stored as G = (V, Σ, R, S) in a `Grammar` class. V and Σ are sets of strings, S is the start variable, and
-R is a dictionary that maps each variable to a set of right-hand sides. Each right-hand side is a tuple of symbols, so
-multi-character variables like `T_a` work, and the empty tuple `()` represents ε. Using sets removes duplicate rules
-automatically. Each step takes a grammar, returns a new copy, and lives in its own module.
+The grammar is stored as G = (V, Σ, R, S) in a `Grammar` class. V is the set of variables, Σ is the set of terminals, and S is the start variable. R is a dictionary that maps each variable to a set of right-hand sides. Each right-hand side is a tuple of symbols, and an empty tuple stands for ε. Because R uses sets, duplicate rules are removed automatically. Each step is in its own file and returns a new copy of the grammar.
 
 ## Conversion Steps
 
-**New start variable.** If the start symbol appears on a right-hand side, the program adds S0 → S and makes S0 the
-start. This guarantees the start variable never appears on a right-hand side, so it can keep S0 → ε if needed.
+**New start variable.** If the start symbol appears on a right-hand side, the program adds S0 → S and makes S0 the new start. This way the start variable never appears on a right-hand side, so it can keep S0 → ε if the language contains ε.
 
-**Remove ε-productions.** The program first finds all nullable variables by repeating passes until no new variable can
-derive ε. For each rule, it then adds every version with nullable symbols kept or dropped (for example, aSb also gives
-ab when S is nullable). Finally it deletes all ε-rules, except S0 → ε when ε is in the language, and removes self-loops
-like A → A. For this grammar, Y is nullable.
+**Remove ε-productions.** First, the program finds every nullable variable, meaning every variable that can produce ε. It keeps checking the rules until no new nullable variables are found. Next, it rewrites each rule in every way that keeps or drops its nullable symbols. For example, if S is nullable, aSb also produces ab. Last, it deletes the ε-rules and any rule of the form A → A. In this grammar, Y is the only nullable variable.
 
-**Remove unit productions.** The program computes all unit pairs (A, B), meaning A can reach B using only unit rules, by
-repeating passes until no new pair appears. This handles cycles such as A → B, B → A. Each variable A then receives
-every non-unit rule of each B it can reach. Here, S0 → S is replaced by all of S's rules.
+**Remove unit productions.** A unit production is a rule with a single variable on the right side, such as A → B. The program finds every pair of variables A and B where A can reach B using only unit rules. It keeps checking until no new pairs are found, so cycles like A → B and B → A do not cause problems. Then A gets all of B's rules that are not unit rules. In this grammar, S0 → S is replaced by all of S's rules.
 
-**Replace terminals in long productions.** In every rule of length two or more, each terminal a is replaced by a new
-variable T_a, and the rule T_a → a is added once. Single-terminal rules like A → a are already valid and are left
-unchanged.
+**Replace terminals in long productions.** In every rule with two or more symbols, each terminal a is replaced by a new variable T_a, and the rule T_a → a is added once. Rules with a single terminal, such as A → a, are already allowed and stay the same.
 
-**Break long productions.** Any rule A → X1 X2 … Xk with k ≥ 3 is split into a chain A → X1 C1, C1 → X2 C2, …, ending
-with two symbols. Identical tails share one variable, so S0 → T_a S T_b and S → T_a S T_b both use C1 → S T_b.
+**Break long productions.** A rule with three or more symbols is split into a chain of rules with two symbols each. For example, A → X Y Z becomes A → X C1 and C1 → Y Z. When two rules end the same way, they share the same new variable. In this grammar, both S0 and S use C1 → S T_b.
 
 ## Verification
 
-After the last step, `is_cnf` checks every rule against the three allowed forms: A → BC (two variables, neither the
-start), A → a (one terminal), and S → ε (start variable only, when ε is in the language). It lists any rule that breaks
-these forms. The final grammar passes.
+After the last step, the `is_cnf` function checks every rule against the three forms allowed in CNF:
+
+- A → BC, where B and C are variables and neither is the start variable
+- A → a, where a is a terminal
+- S → ε, only for the start variable and only if the language contains ε
+
+It lists any rule that breaks these forms. The final grammar passes the check.
